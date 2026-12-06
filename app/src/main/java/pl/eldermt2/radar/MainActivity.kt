@@ -14,6 +14,8 @@ import android.widget.TextView
 
 class MainActivity : Activity() {
 
+    private lateinit var info: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -31,7 +33,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
         }
 
-        val info = TextView(this).apply {
+        info = TextView(this).apply {
             text = "\nWykrywacz Metinów\n\n" +
                 "Metiny 10 lvl\n" +
                 "Metiny 20 lvl\n" +
@@ -43,7 +45,8 @@ class MainActivity : Activity() {
         }
 
         val button = Button(this).apply {
-            text = "WŁĄCZ NAKŁADKĘ"
+            text = "WŁĄCZ RADAR"
+
             setOnClickListener {
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     val intent = Intent(
@@ -52,7 +55,13 @@ class MainActivity : Activity() {
                     )
                     startActivity(intent)
                 } else {
-                    info.text = "Zgoda na nakładkę przyznana!"
+                    val serviceIntent = Intent(
+                        this@MainActivity,
+                        RadarOverlayService::class.java
+                    )
+
+                    startService(serviceIntent)
+                    info.text = "Uruchomiono usługę radaru!"
                 }
             }
         }
@@ -64,3 +73,4 @@ class MainActivity : Activity() {
         setContentView(layout)
     }
 }
+
