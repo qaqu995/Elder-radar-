@@ -3,7 +3,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-
+<service
+    android:name=".RadarOverlayService"
+    android:exported="false" />
     <application
         android:allowBackup="false"
         android:label="ElderMT2 Metin Radar"
